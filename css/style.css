@@ -514,3 +514,51 @@ h3 { font-size: 1.35rem; }
 .loc-grid.three-up { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 940px) { .loc-grid.three-up { grid-template-columns: 1fr; } }
 .loc-note { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); margin-top: 6px; }
+
+/* Logo mark in header wordmark and footer */
+.wordmark { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.wordmark-logo { height: 34px; width: auto; display: block; }
+.wordmark-text { display: block; }
+.nav-links a, .nav-cta .btn { white-space: nowrap; }
+.footer-logo { height: 36px; width: auto; display: block; margin-bottom: 12px; }
+@media (max-width: 720px) {
+  .nav-bar { gap: 12px; }
+  .wordmark { gap: 9px; }
+  .wordmark-logo { height: 26px; }
+  .wordmark .spec { display: none; }
+  .wordmark .name { white-space: nowrap; }
+}
+/* Header button: "Book" on small phones */
+.cta-short { display: none; }
+@media (max-width: 480px) {
+  .cta-long { display: none; }
+  .cta-short { display: inline; }
+}
+
+/* Header with logo: drop tagline on smaller laptops, menu button on tablets, tighter on tiny phones */
+@media (max-width: 1120px) {
+  .wordmark .spec { display: none; }
+  .nav-bar { gap: 22px; }
+  .nav-links { gap: 20px; }
+}
+@media (max-width: 940px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; margin-left: auto; }
+  .nav-open .nav-links {
+    display: grid;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 24px 24px;
+    gap: 4px;
+    margin: 0;
+  }
+}
+@media (max-width: 360px) {
+  .wordmark-logo { height: 22px; }
+  .wordmark .name { font-size: 1.15rem; }
+  .nav-bar { gap: 10px; }
+}
